@@ -12,7 +12,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./postgres/__init__.py
+      - ./postgres/__init__.py:/docker-entrypoint-initdb.d/init.sql
     networks:
       - dem
   pgadmin:
@@ -28,14 +28,4 @@ services:
       - postgres
     networks:
       - dem
-  app:
-    restart: unless-stopped
-    build:
-      context: .
-      dockerfile: Dockerfile
-    volumes:
-      - /.
-    depends_on:
-      - postgres
-    networks:
-      - dem
+
