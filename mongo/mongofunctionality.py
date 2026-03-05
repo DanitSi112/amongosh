@@ -50,6 +50,14 @@ def create_database(db_name: str, username: str) -> bool|None:
         deployment.create_collection("init collection")
         return True
 
+def get_username_by_dbname(db_name)->str:
+    user_name:str = ""
+    for char in db_name:
+        if char == '-':
+            return user_name
+        user_name += char
+    return user_name
+
 
 def drop_database(db_name: str) -> None:
     mongoconnect.connection.drop_database(db_name)
