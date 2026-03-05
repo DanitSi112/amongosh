@@ -1,6 +1,6 @@
 import datetime
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from postgres import MetadataTable, StatusEnum, engine
@@ -22,8 +22,8 @@ def get_db(db_id:int):
         return result
 
 
-def update_db(db_name:str):
-    pass
+def update_db(db_id:int):
+  ...
 
 def get_db_name_by_id(db_id:int)->str:
     with Session(engine) as session:
@@ -31,5 +31,8 @@ def get_db_name_by_id(db_id:int)->str:
         result = session.execute(query).scalars().one().__dict__
         return result.get('db_name')
 
-def delete_db(db_name:str):
-    pass
+def delete_db(db_id:int):
+    with Session(engine) as session:
+        query = update(MetadataTable).where(MetadataTable.id == db_id).values(status=StatusEnum.DELETED)
+        session.execute(query)
+        session.commit()
