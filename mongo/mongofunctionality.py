@@ -32,15 +32,16 @@ def _validate_user_number(usernumber: int|None) -> int|None:
         return int(usernumber)
 
 def _create_valid_username(username: str) -> str|None:
-    if _extract_user_number(username) is None:
+    user_number = _extract_user_number(username)
+    if user_number is None:
         return None
     else:
-        user:str = username - str(_extract_user_number(username))
-        user = user + str(_username_validate(username))
+        username.replace(str(user_number), "")
+        user = username + str(_username_validate(username))
         return user
 
 
-def _create_database(db_name: str, username: str) -> bool|None:
+def create_database(db_name: str, username: str) -> bool|None:
     valid_username = _create_valid_username(username)
     if valid_username is None:
         return None
