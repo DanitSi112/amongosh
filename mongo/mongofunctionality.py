@@ -36,8 +36,8 @@ def _create_valid_username(username: str) -> str|None:
     if user_number is None:
         return None
     else:
-        username.replace(str(user_number), "")
-        user = username + str(_username_validate(username))
+        new_username:str = username.replace(str(user_number), "")
+        user =new_username + str(_validate_user_number(user_number))
         return user
 
 
