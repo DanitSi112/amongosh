@@ -22,4 +22,17 @@ def get_db(deployment_id:int):
   else:
       return postgresfunctionality.get_db(deployment_id)
 
+@deploymentrouter.put('/{deployment_id}')
+def update_db_name(deployment_id:int,new_db_name:str):
+    pass
+
+@deploymentrouter.delete('/{deployment_id}')
+def delete_db(deployment_id:int):
+    pass
+
+@deploymentrouter.get('/connection_string/{deployment_id}')
+def get_connection_string(deployment_id:int):
+    pass
+
+
 
