@@ -26,7 +26,10 @@ def update_db(db_name:str):
     pass
 
 def get_db_name_by_id(db_id:int)->str:
-    pass
+    with Session(engine) as session:
+        query = select(MetadataTable).where(MetadataTable.id == db_id)
+        result = session.execute(query).scalars().one().__dict__
+        return result.get('db_name')
 
 def delete_db(db_name:str):
     pass
