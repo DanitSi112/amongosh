@@ -1,5 +1,6 @@
 import datetime
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from postgres import MetadataTable, StatusEnum, engine
@@ -11,3 +12,21 @@ def create_db(username:str, db_name:str):
                     creation_time= datetime.datetime.now())
         session.add(db)
         session.commit()
+
+def get_db(db_id:int):
+    with Session(engine) as session:
+        query = select(MetadataTable).where(MetadataTable.id == db_id)
+        result = session.execute(query).scalars().one().__dict__
+        result.pop('_sa_instance_state')
+        result.pop('username')
+        return result
+
+
+def update_db(db_name:str):
+    pass
+
+def get_db_name_by_id(db_id:int)->str:
+    pass
+
+def delete_db(db_name:str):
+    pass
