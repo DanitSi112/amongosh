@@ -34,12 +34,21 @@ def _validate_user_number(usernumber: int|None) -> int|None:
     else:
         return int(usernumber)
 
-
-def _create_database(db_name: str, username: str) -> bool|None:
-    if _validate_user_number(_extract_user_number(username)) is None:
+def _create_valid_username(username: str) -> str|None:
+    if _extract_user_number(username) is None:
         return None
     else:
-        deployment = mongoconnect.connection[username + '-' + db_name]
+        user:str = username - str(_extract_user_number(username))
+        user = user + str(_username_validate(username))
+        return user
+
+
+def _create_database(db_name: str, username: str) -> bool|None:
+    valid_username = _create_valid_username(username)
+    if valid_username is None:
+        return None
+    else:
+        deployment = mongoconnect.connection[valid_username + '-' + db_name]
         deployment.create_collection("init collection")
         return True
 
