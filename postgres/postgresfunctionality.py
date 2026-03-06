@@ -13,7 +13,7 @@ def create_db(username:str, db_name:str)->int:
                     creation_time= datetime.datetime.now())
         session.flush()
         session.add(db)
-        session.commit()
+        session.commit()#TODO find how to return db id
 
 def get_db(db_id:int) -> dict[str,Any]|None:
     with Session(engine) as session:
@@ -35,6 +35,12 @@ def get_db_name_by_id(db_id:int)->str:
         query = select(MetadataTable).where(MetadataTable.id == db_id)
         result = session.execute(query).scalars().one().__dict__
         return result.get('db_name')
+
+def get_db_manager_by_db_id(db_id:int)->str:
+    with Session(engine) as session:
+        query = select(MetadataTable).where(MetadataTable.id == db_id)
+        result = session.execute(query).scalars().one().__dict__
+        return result.get('username')
 
 def delete_db(db_id:int):
     with Session(engine) as session:

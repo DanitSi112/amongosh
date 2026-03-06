@@ -26,9 +26,17 @@ def get_db(deployment_id:int):
 def update_db_name(deployment_id:int,new_db_name:str):
     pass
 
-@deploymentrouter.delete('/{deployment_id}')
-def delete_db(deployment_id:int):
-    pass
+@deploymentrouter.delete('/{deployment_id}{username}')
+def delete_db(deployment_id:int,username:str):
+    db = postgresfunctionality.get_db_name_by_id(deployment_id)
+    user = postgresfunctionality.get_db_manager_by_db_id(deployment_id)
+    if user == username:
+        mongofunctionality.drop_database(user+'-'+db)
+        postgresfunctionality.delete_db(deployment_id)
+        raise HTTPException(status_code=200, detail="db deleted successfully")
+    else:
+        raise HTTPException(status_code=404, detail="invalid username")
+
 
 @deploymentrouter.get('/connection_string/{deployment_id}')
 def get_connection_string(deployment_id:int):
